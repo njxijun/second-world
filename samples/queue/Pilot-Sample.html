@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Local workflow check · Queue replay</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#172f39;background:#edf2ef;margin:0}main{max-width:860px;margin:3vh auto;padding:4%;background:white;border-top:6px solid #11745a}h1{font: bold clamp(28px,5vw,44px)/1.1 Georgia;margin:18px 0}small,b{color:#116c53}small{letter-spacing:.1em;font-weight:700}section{display:flex;gap:12px;margin:24px 0}section div{flex:1;background:#e6f5ee;padding:14px;border-radius:8px}strong{display:block;font-size:32px}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}td,th{padding:10px 5px;border-bottom:1px solid #d8e4df}th{background:#163641;color:white}aside{border-left:4px solid #ca892f;padding-left:14px;margin-top:22px}footer{margin-top:22px;font-size:14px;color:#425867}@media(max-width:560px){section{flex-wrap:wrap}td,th{font-size:13px}section div{min-width:110px}}@media print{main{margin:0;padding:2%}body{background:white}}</style>
+<main><small>THE SECOND WORLD &nbsp; / &nbsp; US$49 PILOT SAMPLE</small>
+<h1>Which updates need a second look?</h1>
+A fictional ticket queue starts with ticket 17 open. We replay five exports. The original rule sends every readable export for review. The local check compares ticket IDs and statuses before requesting a review.
+<section><div>Before<strong>4</strong>review requests</div><div>After<strong>2</strong>review requests</div><div>Both paths<strong>2 of 2</strong>changes flagged</div></section>
+<table><thead><tr><th>Run</th><th>What arrived</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>01</td><td>Only the export time changed</td><td>Review</td><td><b>Skip</b></td></tr>
+<tr><td>02</td><td>17 became blocked</td><td>Review</td><td>Review 17</td></tr>
+<tr><td>03</td><td>Identical file</td><td>Review</td><td><b>Skip duplicate</b></td></tr>
+<tr><td>04</td><td>Broken JSON</td><td>Alert</td><td>Alert and retain last good state</td></tr>
+<tr><td>05</td><td>File restored, 18 added</td><td>Review</td><td>Report recovery and review 18</td></tr>
+</tbody></table>
+<aside><b>What this test establishes</b><br>Two review requests could be skipped in this fixture. No AI calls were made. Token usage, time savings and billing impact remain unmeasured. A flat subscription may cost exactly the same.</aside>
+<p><b>Rollback rule</b> &nbsp; Run both checks side by side. If an important change is missed, leave the original schedule in control. Add any other business-critical fields before switching.</p>
+<footer>Reproduce offline with <code>python3 queue_replay.py</code>. Uses invented inputs and in-memory state. No credentials, real customer data or network access required.</footer></main></html>

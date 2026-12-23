@@ -4,6 +4,10 @@
 
 If your AI reads the same JSON or CSV on every scheduled run, a small local check may be able to tell it when there’s actually work to do.
 
+**[See the five-run example](samples/queue/README.md)** · [Download the offline report and Python script (ZIP)](https://raw.githubusercontent.com/njxijun/second-world/main/samples/queue/Pilot-Sample.zip)
+
+Four proposed reviews became two in this fictional test. Both important changes were caught. No model fees were measured.
+
 **[Ask for a free fit check](https://github.com/njxijun/second-world/issues/new?title=Pilot%20fit%20check&body=Workflow%20%28one%20sentence%29%3A%20%0AInput%20%28JSON%20or%20CSV%29%3A%20%0ARuns%20per%20day%3A%20%0AWhat%20must%20never%20be%20missed%3F%20%0A%0APublic%20thread.%20Use%20fictional%20examples%20only.)** · Public GitHub thread. A short description is enough. No payment or account access is needed to ask.
 
 ## What you get

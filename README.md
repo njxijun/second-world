@@ -15,3 +15,14 @@ You move 20 years of conversations to a new model. It remembers the day you inve
 - Can you design a test that distinguishes recalling a joke from knowing when to tell it?
 
 Use fictional examples. Comments are public. Please keep private chats, credentials and other people’s personal information out of the discussion. We’ll ask before quoting you in the book.
+
+## Question archive
+
+| # | Choose a question |
+|---|---|
+| 001 | [Is it still the same AI?](https://github.com/njxijun/second-world/issues/1) |
+| 002 | [Memories, personality or understanding?](https://github.com/njxijun/second-world/issues/2) |
+
+## Try a five-minute experiment
+
+[Can a shared joke survive a model change?](experiment-001.md) Compare six short exchanges using only fictional notes. Report a failure, an unexpected result or a better test.

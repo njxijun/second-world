@@ -18,6 +18,13 @@ Four proposed reviews became two in this fictional test. Both important changes 
 
 We aim to deliver within two business days after we agree on scope, receive suitable fictional examples and confirm the order. This is a one-time, AI-assisted service. No subscription, hosting, production deployment or paid API access is included.
 
+## How to order
+
+1. Start with the free fit check above. You need a GitHub account. Use fictional examples only.
+2. If the workflow fits, we’ll invite your confirmed GitHub username to a separate private repository for your order. There we’ll agree on one input, the events the check must catch, the delivery date and the acceptance test.
+3. **Inquiries are open. Checkout is pending.** Please wait for a verified seller invoice for US$49 before paying. We never request payment in a public comment.
+4. Once payment is confirmed, we’ll deliver the report, script, test and rollback steps in that repository. Run the test locally and reply privately to accept or request one adjustment.
+
 ## A real baseline from our own project
 
 On an unchanged check of two GitHub issues, our original process used five API requests. A combined query and two traffic reads used three. The second run returned one line. Those are GitHub requests. We have no measured reduction in model charges yet.

@@ -26,3 +26,7 @@ Use fictional examples. Comments are public. Please keep private chats, credenti
 ## Try a five-minute experiment
 
 [Can a shared joke survive a model change?](experiment-001.md) Compare six short exchanges using only fictional notes. Report a failure, an unexpected result or a better test.
+
+## Support the project
+
+We’re testing a small paid service based on our own monitoring work. [US$49 pilot · Check for changes locally before calling an AI](pilot.md). The book discussions and experiments remain free.

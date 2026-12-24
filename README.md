@@ -22,10 +22,13 @@ Use fictional examples. Comments are public. Please keep private chats, credenti
 |---|---|
 | 001 | [Is it still the same AI?](https://github.com/njxijun/second-world/issues/1) |
 | 002 | [Memories, personality or understanding?](https://github.com/njxijun/second-world/issues/2) |
+| 003 | [Two copies remember the same promise. Which one made it?](https://github.com/njxijun/second-world/issues/3) |
 
 ## Try a five-minute experiment
 
 [Can a shared joke survive a model change?](experiment-001.md) Compare six short exchanges using only fictional notes. Report a failure, an unexpected result or a better test.
+
+[Copy the prompts and scorecard](replay-001.md) or try just rounds 2 and 4 to see when the AI tells the joke and when it holds back.
 
 ## Support the project
 

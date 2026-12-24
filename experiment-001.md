@@ -2,6 +2,8 @@
 
 **Time** 5 minutes. **Materials** Two models or versions, fresh chats, and the fictional notes below. If you only have one model, compare two fresh sessions and label this a repeatability check.
 
+[Open the copy-ready prompts and blank scorecard](replay-001.md)
+
 ## Run the test
 
 Give both models exactly the same note. Use separate new chats for each probe so that one question cannot give away another answer. Disable saved personal context if available. Use only invented data.

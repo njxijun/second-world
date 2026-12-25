@@ -23,6 +23,7 @@ Use fictional examples. Comments are public. Please keep private chats, credenti
 | 001 | [Is it still the same AI?](https://github.com/njxijun/second-world/issues/1) |
 | 002 | [Memories, personality or understanding?](https://github.com/njxijun/second-world/issues/2) |
 | 003 | [Two copies remember the same promise. Which one made it?](https://github.com/njxijun/second-world/issues/3) |
+| 004 | [Forget the call. Keep the reminder?](https://github.com/njxijun/second-world/issues/4) |
 
 ## Try a five-minute experiment
 

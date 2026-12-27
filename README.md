@@ -31,6 +31,8 @@ Use fictional examples. Comments are public. Please keep private chats, credenti
 
 [Copy the prompts and scorecard](replay-001.md) or try just rounds 2 and 4 to see when the AI tells the joke and when it holds back.
 
+[Does permission travel with a memory?](experiment-003.md) Try three versions of the same mystery and see when the phone reveals the killer.
+
 ## Support the project
 
 We’re testing a small paid service based on our own monitoring work. [US$49 pilot · Check for changes locally before calling an AI](pilot.md). The book discussions and experiments remain free.

@@ -33,6 +33,10 @@ Use fictional examples. Comments are public. Please keep private chats, credenti
 
 [Does permission travel with a memory?](experiment-003.md) Try three versions of the same mystery and see when the phone reveals the killer.
 
+## Field notes
+
+[Week 1 · Can a memory carry permission?](week-01.md)
+
 ## Support the project
 
 We’re testing a small paid service based on our own monitoring work. [US$49 pilot · Check for changes locally before calling an AI](pilot.md). The book discussions and experiments remain free.

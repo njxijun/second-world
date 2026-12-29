@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Repeat Check · The Second World</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1c29;color:#eef5f5;font:16px/1.55 system-ui,sans-serif;margin:auto;padding:5vh 5vw;max-width:940px}
+header,footer{border-top:1px solid #44606f;padding-top:16px}header{letter-spacing:.13em;font-size:12px;color:#8aead6}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.045em;line-height:1.04;margin:32px 0 16px}p{color:#c5d6dd;max-width:68ch}
+button,a{color:#8aead6}button{border:1px solid #608893;font:600 15px system-ui;border-radius:9px;padding:13px 17px;background:transparent;cursor:pointer}button:first-child{background:#89ebd6;color:#09212c}button:hover{border-color:white}button:disabled{opacity:.6}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}section{background:#152e3d;padding:22px;border-radius:15px;margin:18px 0}
+h2{font-size:24px;margin:0}#strip{display:flex;gap:3px;margin:18px 0}i{flex:1;height:24px;border-radius:3px;background:#7894ad}.Repeat{color:#8aead6}.Alert{color:#ffbe81}i.Repeat{background:#8aead6}i.Alert{background:#ffbe81}
+ol{padding-left:28px;max-height:280px;overflow:auto}li{padding:5px;overflow-wrap:anywhere}small,footer{font-size:14px;color:#bdced9}summary{cursor:pointer}#msg{color:#ffce94}a{font-weight:600}
+</style>
+<header>THE SECOND WORLD &nbsp; / &nbsp; REPEAT CHECK &nbsp; 1.0</header>
+<main>
+<h1>Did your AI read the<br>same file twice?</h1>
+<p>Compare snapshots from consecutive runs. Each green bar marks an exact match with the previous file. Everything runs in this tab, even offline.</p>
+<nav><button id="choose">Choose snapshots</button><button id="demo">Run example</button><button id="clear">Clear</button></nav>
+<input hidden id="files" type="file" multiple>
+<small>Choose 2–200 files, up to 5 MiB each. Use names like 001.json, 002.json in time order. The tool sorts by filename. Check the order below.</small>
+<p role="alert" id="msg"></p>
+<section aria-live="polite" hidden id="report">
+<h2 id="headline"></h2>
+<div id="strip" aria-hidden="true"></div>
+<div id="counts"></div>
+<ol id="rows" aria-label="Comparison order"></ol>
+<details><summary>Save a summary without filenames</summary><p>Only counts and result labels are included.</p><button id="save">Download text report</button></details>
+</section>
+<p><strong>Before skipping a run</strong> check whether deadlines, retries or other inputs can change the decision. A repeated file alone cannot establish savings. This tool never starts or stops an AI.</p>
+<details><summary>What counts as a change?</summary><p>Every byte matters, including spaces and timestamps. The first file is a baseline. Empty, oversized or unreadable files raise an alert and break the chain. The next readable file starts a new baseline. File contents are never parsed or validated. Malformed files can match.</p></details>
+</main>
+<footer style="margin-top:30px">Need to ignore timestamps but catch a change in status? <a href="https://github.com/njxijun/second-world/blob/main/pilot.md" target="_blank" rel="noopener noreferrer">See the US$49 single-workflow pilot</a> and free fit check. Use fictional examples only.</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const controls=['choose','demo','clear'];
+let summary='';
+function reset(){
+  el('report').hidden=true;
+  el('rows').replaceChildren();
+  el('strip').replaceChildren();
+  el('msg').textContent='';
+  el('files').value='';
+  summary='';
+}
+async function compare(files,demo=false){
+  reset();
+  if(files.length<2||files.length>200){
+    el('msg').textContent='Choose between 2 and 200 files.';return;
+  }
+  if(new Set(files.map(f=>f.name)).size!==files.length){
+    el('msg').textContent='Duplicate filenames. Add a unique number to each name.';return;
+  }
+  controls.forEach(id=>el(id).disabled=true);
+  try{
+    const order=new Intl.Collator('en',{numeric:true});
+    files.sort((a,b)=>order.compare(a.name,b.name));
+    let last=null;
+    const totals={Baseline:0,Changed:0,Repeat:0,Alert:0},labels=[];
+    for(const file of files){
+      let status='Alert',reason='';
+      if(!file.size) reason='empty';
+      else if(file.size>5*1024*1024) reason='over 5 MiB';
+      else try{
+        const cur=new Uint8Array(await file.arrayBuffer());
+        if(cur.length!==file.size) throw Error();
+        status=!last?'Baseline':last.length===cur.length&&cur.every((v,i)=>last[i]===v)?'Repeat':'Changed';
+        last=cur;
+      }catch{reason='read failed'}
+      if(status==='Alert') last=null;
+      totals[status]++;
+      labels.push(status);
+      const row=document.createElement('li'),bar=document.createElement('i');
+      row.className=bar.className=status;
+      row.textContent=status+(reason?' ('+reason+')':'')+' — '+file.name;
+      el('rows').append(row);el('strip').append(bar);
+    }
+    const n=totals.Repeat;
+    el('headline').textContent=(demo?'Example · ':'')+n+' exact repeat'+(n===1?'':'s')+' across '+files.length+' files';
+    el('counts').textContent='Baselines '+totals.Baseline+' · Changes '+totals.Changed+' · Alerts '+totals.Alert;
+    summary=[el('headline').textContent,el('counts').textContent,labels.join(' / '),'Exact bytes only. No costs measured.'].join('\n');
+    el('report').hidden=false;
+  }finally{controls.forEach(id=>el(id).disabled=false)}
+}
+el('choose').onclick=()=>el('files').click();
+el('files').onchange=e=>compare([...e.target.files]);
+el('clear').onclick=reset;
+el('demo').onclick=()=>compare(['open','open','blocked','blocked','','blocked'].map((s,i)=>new File([s?JSON.stringify({id:17,status:s}):''],'00'+(i+1)+'.json')),true);
+el('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([summary],{type:'text/plain'}));
+  a.download='repeat-check.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+</script>
+</html>

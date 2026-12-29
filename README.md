@@ -37,6 +37,12 @@ Use fictional examples. Comments are public. Please keep private chats, credenti
 
 [Week 1 · Can a memory carry permission?](week-01.md)
 
+## Free offline tool
+
+[Download Repeat Check (ZIP)](https://raw.githubusercontent.com/njxijun/second-world/main/tools/repeat-check/repeat-check.zip) · [Instructions and source](tools/repeat-check/README.md)
+
+Compare consecutive files from a scheduled AI task. Open the HTML file and click **Run example** to see six fictional runs. No installation or uploads.
+
 ## Support the project
 
 We’re testing a small paid service based on our own monitoring work. [US$49 pilot · Check for changes locally before calling an AI](pilot.md). The book discussions and experiments remain free.

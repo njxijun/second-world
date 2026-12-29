@@ -10,6 +10,8 @@ Four proposed reviews became two in this fictional test. Both important changes 
 
 **[Ask for a free fit check](https://github.com/njxijun/second-world/issues/new?title=Pilot%20fit%20check&body=Workflow%20%28one%20sentence%29%3A%20%0AInput%20%28JSON%20or%20CSV%29%3A%20%0ARuns%20per%20day%3A%20%0AWhat%20must%20never%20be%20missed%3F%20%0A%0APublic%20thread.%20Use%20fictional%20examples%20only.)** · Public GitHub thread. A short description is enough. No payment or account access is needed to ask.
 
+**Want to check first?** [Try Repeat Check for free](tools/repeat-check/README.md). It finds consecutive exact matches offline. If only timestamps change, the custom pilot can compare selected fields.
+
 ## What you get
 
 - A one-page before/after comparison of requests and model usage, with unknowns marked. Dollar estimates only when the figures support them.

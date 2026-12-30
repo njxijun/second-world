@@ -19,4 +19,12 @@ The page does not upload files, call a model, or write browser storage. Opening 
 
 ## When timestamps hide useful signals
 
-If a new export time masks an unchanged queue, try the [field-level example](../../samples/queue/README.md). For one custom JSON or CSV check, [see the US$49 pilot and free fit check](../../pilot.md). Describe only a fictional workflow and one change you must catch.
+If a new export time masks an unchanged queue, try the [field-level example](../../samples/queue/README.md).
+
+## Would a local check help?
+
+Suppose your CSV refreshes every five minutes. Only the export time changes, but an unanswered ticket turns overdue at noon. A useful check would ignore the timestamp and still flag the deadline.
+
+[Ask for a free fit check](https://github.com/njxijun/second-world/issues/new?title=Repeat%20Check%20fit%20question&body=Public%20issue.%20Use%20fictional%20details%20only.%20No%20logs%2C%20files%2C%20contact%20details%20or%20credentials.%0A%0AMy%20input%20%28JSON%20or%20CSV%29%20and%20how%20often%20it%20runs%3A%0AWhat%20stays%20the%20same%3A%0AWhat%20must%20trigger%20a%20review%2C%20even%20if%20the%20file%20is%20unchanged%3A%0A) with a made-up example like this one. The form opens a **public** GitHub issue. Never attach logs, files or contact details.
+
+If you want a custom script for one workflow, [see the US$49 pilot and sample delivery](../../pilot.md).
